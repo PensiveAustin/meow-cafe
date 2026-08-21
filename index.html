@@ -307,8 +307,11 @@
     nav ul{ display:none; }
     .hero{ grid-template-columns: 1fr; padding-top:36px; }
     .hero-stage{ height:320px; margin-top:16px; }
-    .cutout-wrap .speech-bubble, .cat-intro .speech-bubble{ display:none; }
-    .cat-intro img{ width:76px; }
+    .speech-bubble{ font-size:0.68rem; padding:8px 10px; max-width:110px; }
+    .speech-bubble strong{ font-size:0.8rem; }
+    .cat-intro img{ width:64px; }
+    .hero-stage .orange-wrap{ width:44%; }
+    .hero-stage .grey-wrap{ width:48%; }
     .menu-top, .music-grid, .seminar-grid{ grid-template-columns: 1fr; }
     .music-grid .music-copy, .seminar-grid .seminar-copy{ order:2; }
     .mission-steps, .menu-grid{ grid-template-columns: 1fr; }
@@ -583,6 +586,11 @@
     });
   }, { threshold: 0.15 });
   revealEls.forEach(el => revealObserver.observe(el));
+
+  // safety net: if anything ever stops a section from revealing, force it visible
+  setTimeout(() => {
+    revealEls.forEach(el => el.classList.add('in'));
+  }, 4000);
 
   // hero cat intros pop in once on load
   requestAnimationFrame(() => {
