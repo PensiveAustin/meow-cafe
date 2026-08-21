@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Meow Cafe — Coffee, Kitchen & Rescue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-bg: #fdf5f8;
+    --pink-soft: #f7dfe9;
+    --pink: #e58aab;
+    --pink-deep: #c94c78;
+    --mint: #cdeee1;
+    --mint-deep: #2f8f6e;
+    --cream: #fffcf8;
+    --ink: #362a33;
+    --ink-soft: #6d5c67;
+    --line: #eddbe2;
+    --shadow: rgba(201, 76, 120, 0.13);
+    --radius: 20px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background: var(--pink-bg);
+    color: var(--ink);
+    font-family:'Quicksand', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    color: var(--ink);
+    margin:0;
+    font-weight:600;
+  }
+  a{ text-decoration:none; color:inherit; }
+  img{ max-width:100%; display:block; }
+  section{ position:relative; }
+  ::selection{ background: var(--pink-deep); color:#fff; }
+
+  .scallop{
+    height: 26px; width:100%;
+    background-image: radial-gradient(circle at 15px 0, transparent 14px, var(--cream) 15px);
+    background-size: 30px 30px; background-repeat: repeat-x;
+  }
+
+  /* ---------- UTILITY BAR ---------- */
+  .utility-bar{
+    background: var(--ink); color: #f3e3ea;
+    font-size: 0.82rem; letter-spacing:0.02em;
+  }
+  .utility-inner{
+    max-width:1180px; margin:0 auto; padding: 9px 28px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+  .utility-inner span{ opacity:0.85; }
+  .utility-inner strong{ color: var(--pink); font-weight:600; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(253,245,248,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-size:1.4rem; font-weight:600; color: var(--ink); font-family:'Fraunces', serif;
+  }
+  .logo .paw{ font-size:1.3rem; color: var(--pink-deep); }
+  nav ul{ list-style:none; display:flex; gap:28px; margin:0; padding:0; }
+  nav a{
+    font-weight:600; color: var(--ink-soft); font-size:0.92rem;
+    position:relative; padding-bottom:4px;
+  }
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background: var(--pink-deep); border-radius:2px; transition: width .25s ease;
+  }
+  nav a:hover::after{ width:100%; }
+  .nav-cta{
+    background: var(--pink-deep); color:#fff !important; padding:11px 22px;
+    border-radius: 999px; font-weight:600; font-size:0.9rem;
+    box-shadow: 0 6px 16px var(--shadow);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{ transform: translateY(-2px); box-shadow: 0 10px 20px var(--shadow); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:1180px; margin:0 auto;
+    padding: 64px 28px 30px;
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:44px;
+    align-items:center; min-height: 76vh;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--pink-soft); color: var(--pink-deep);
+    font-weight:700; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    padding:7px 15px; border-radius:999px; margin-bottom:20px;
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 4.8vw, 3.7rem);
+    line-height:1.08; font-weight:600;
+  }
+  .hero h1 em{ font-style:italic; color: var(--pink-deep); }
+  .hero p.lead{
+    margin-top:20px; font-size:1.08rem; color: var(--ink-soft);
+    max-width: 48ch; line-height:1.65;
+  }
+  .hero-ctas{ margin-top:30px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background: var(--pink-deep); color:#fff; padding:14px 26px;
+    border-radius:999px; font-weight:600; font-size:0.96rem;
+    box-shadow: 0 10px 24px var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+    display:inline-block; border: none; cursor:pointer;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 14px 28px var(--shadow); }
+  .btn-ghost{
+    border:1.5px solid var(--ink); color: var(--ink) !important;
+    padding:12.5px 24px; border-radius:999px; font-weight:600; font-size:0.96rem;
+    transition: background .2s ease, color .2s ease;
+  }
+  .btn-ghost:hover{ background: var(--ink); color:#fff !important; }
+
+  .hero-stage{ position:relative; height:440px; }
+  .hero-stage .cat-photo{
+    position:absolute; border-radius: 16px;
+    box-shadow: 0 20px 40px var(--shadow); border: 6px solid #fff;
+  }
+  .hero-stage .band-shot{ width:76%; top:4%; right:0; z-index:2; transform: rotate(1.2deg); }
+  .hero-stage .food-shot{ width:50%; bottom:0; left:0; z-index:3; transform: rotate(-1.8deg); }
+
+  .cutout-wrap{
+    position:absolute; z-index:4; display:flex; align-items:flex-end; gap:8px;
+    opacity:0; transform: scale(0.2) rotate(-20deg);
+  }
+  .cutout-wrap.pop-in{ animation: popIn 0.85s cubic-bezier(.26,1.5,.5,1) forwards; }
+  .cutout-wrap img{ filter: drop-shadow(0 10px 12px rgba(54,42,51,0.22)); }
+  .hero-stage .orange-wrap{ width: 34%; top: -4%; left: -8%; animation-delay:.15s; flex-direction:row-reverse; }
+  .hero-stage .grey-wrap{ width: 38%; bottom: -6%; right: -10%; animation-delay:.55s; }
+
+  @keyframes popIn{
+    0%{ opacity:0; transform: scale(0.2) rotate(-20deg); }
+    58%{ opacity:1; transform: scale(1.08) rotate(3deg); }
+    78%{ transform: scale(0.96) rotate(-1deg); }
+    100%{ opacity:1; transform: scale(1) rotate(0deg); }
+  }
+  .bob{ animation: bob 5s ease-in-out infinite; }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+  }
+
+  /* speech bubble */
+  .speech-bubble{
+    background:#fff; border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 10px 14px;
+    font-size:0.78rem; line-height:1.4; color: var(--ink-soft);
+    box-shadow: 0 8px 20px rgba(54,42,51,0.12);
+    max-width: 150px; position:relative; flex:none;
+  }
+  .speech-bubble strong{
+    display:block; color: var(--pink-deep); font-family:'Fraunces', serif;
+    font-size:0.92rem; font-weight:600; margin-bottom:2px;
+  }
+  .speech-bubble::after{
+    content:""; position:absolute; bottom:10px; width:0; height:0;
+    border: 7px solid transparent;
+  }
+  .cutout-wrap.orange-wrap .speech-bubble::after{
+    right:-13px; border-left-color:#fff;
+  }
+  .cutout-wrap.grey-wrap .speech-bubble::after{
+    left:-13px; border-right-color:#fff;
+  }
+
+  /* peek cats injected by JS */
+  .cat-intro{
+    position:absolute; z-index:5; display:flex; align-items:flex-end; gap:8px;
+    opacity:0; transform: scale(0.15) rotate(25deg);
+  }
+  .cat-intro.show{ animation: popIn 0.75s cubic-bezier(.26,1.5,.5,1) forwards; }
+  .cat-intro img{
+    width: 108px; filter: drop-shadow(0 10px 12px rgba(54,42,51,0.2));
+  }
+  .cat-intro.anchor-right{ flex-direction:row-reverse; }
+  .cat-intro.anchor-right .speech-bubble::after{ left:-13px; right:auto; border-right-color:#fff; border-left-color:transparent; }
+  .cat-intro:not(.anchor-right) .speech-bubble::after{ right:-13px; border-left-color:#fff; }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section-inner{ max-width:1180px; margin:0 auto; padding: 84px 28px; }
+  .section-head{ text-align:center; max-width:620px; margin:0 auto 54px; }
+  .section-head h2{ font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
+  .section-head p{ margin-top:14px; color: var(--ink-soft); font-size:1.02rem; line-height:1.6; }
+
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- MENU ---------- */
+  .menu{ background: var(--cream); }
+  .menu-top{ display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:center; margin-bottom:64px; }
+  .menu-top img{ border-radius: var(--radius); box-shadow: 0 22px 46px var(--shadow); border:5px solid #fff; }
+  .menu-top-copy h3{ font-size:1.7rem; margin-bottom:14px; }
+  .menu-top-copy p{ color: var(--ink-soft); line-height:1.65; }
+  .menu-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; }
+  .menu-card{
+    background:#fff; border: 1px solid var(--line); border-radius:18px; padding:28px 26px;
+    box-shadow: 0 10px 26px rgba(54,42,51,0.06);
+  }
+  .menu-card .ic{ font-size:1.6rem; margin-bottom:12px; display:block; }
+  .menu-card h4{ font-family:'Fraunces', serif; font-size:1.15rem; margin-bottom:10px; }
+  .menu-card ul{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  .menu-card li{
+    display:flex; justify-content:space-between; gap:10px; color: var(--ink-soft); font-size:0.92rem;
+    border-bottom: 1px dashed var(--line); padding-bottom:8px;
+  }
+  .menu-card li:last-child{ border-bottom:none; padding-bottom:0; }
+  .menu-card li span.price{ color: var(--pink-deep); font-weight:700; white-space:nowrap; }
+
+  /* ---------- MUSIC ---------- */
+  .music{ background: var(--pink-bg); }
+  .music-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:center; }
+  .music-photo img{ border-radius: var(--radius); box-shadow: 0 22px 46px var(--shadow); border:5px solid #fff; }
+  .music-copy h3{ font-size:1.7rem; margin-bottom:14px; }
+  .music-copy p{ color: var(--ink-soft); line-height:1.65; margin-bottom:14px; }
+  .tag-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .tag{ background: var(--pink-soft); color: var(--pink-deep); padding:7px 15px; border-radius:999px; font-weight:600; font-size:0.85rem; }
+
+  /* ---------- MISSION ---------- */
+  .mission{ background: var(--cream); }
+  .mission-steps{ display:grid; grid-template-columns: repeat(3, 1fr); gap:22px; margin-bottom:56px; }
+  .step-card{
+    background:#fff; border-radius:18px; padding:30px 24px;
+    box-shadow: 0 10px 26px rgba(54,42,51,0.06); border: 1px solid var(--line); position:relative;
+  }
+  .step-card .num{
+    position:absolute; top:-16px; left:24px;
+    background: var(--pink-deep); color:#fff; font-family:'Fraunces', serif;
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:600;
+  }
+  .step-card h3{ margin-top:12px; font-size:1.2rem; color: var(--mint-deep); }
+  .step-card p{ margin-top:10px; color: var(--ink-soft); font-size:0.94rem; line-height:1.55; }
+
+  .mission-photos{ display:grid; grid-template-columns: 1.3fr 1fr; gap:24px; align-items:stretch; }
+  .mission-photos img{ border-radius: 18px; box-shadow: 0 18px 40px var(--shadow); border:5px solid #fff; height:100%; object-fit:cover; }
+  .mission-photo-cap{ margin-top:12px; text-align:center; color: var(--ink-soft); font-size:0.88rem; font-weight:600; }
+
+  /* ---------- SEMINAR ---------- */
+  .seminar{ background: var(--pink-bg); }
+  .seminar-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:50px; align-items:center; }
+  .seminar-photo img{ border-radius: var(--radius); box-shadow: 0 22px 46px var(--shadow); border:5px solid #fff; }
+  .seminar-copy .eyebrow{ background: var(--mint); color:#1d6e56; }
+  .seminar-list{ list-style:none; padding:0; margin:20px 0 0; display:grid; gap:12px; }
+  .seminar-list li{ display:flex; gap:12px; align-items:flex-start; color: var(--ink-soft); font-weight:500; font-size:0.95rem; }
+  .seminar-list li .ic{
+    flex:none; width:24px; height:24px; border-radius:50%;
+    background: var(--mint-deep); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:0.72rem; font-weight:700; margin-top:2px;
+  }
+
+  /* ---------- PARTY ---------- */
+  .party{ background: var(--cream); }
+  .party-card{
+    display:grid; grid-template-columns: 1fr 1fr;
+    background: #fff; border-radius: 22px; overflow:hidden;
+    box-shadow: 0 22px 50px var(--shadow); border: 1px solid var(--line);
+  }
+  .party-card img{ height:100%; object-fit:cover; }
+  .party-copy{ padding: 46px 42px; display:flex; flex-direction:column; justify-content:center; }
+  .party-copy h3{ font-size:1.7rem; }
+  .party-copy p{ color: var(--ink-soft); margin-top:12px; line-height:1.6; }
+  .price-tag{ display:inline-flex; align-items:baseline; gap:8px; margin:20px 0; background: var(--pink-soft); padding:12px 20px; border-radius:14px; width:fit-content; }
+  .price-tag .from{ font-size:0.8rem; color: var(--pink-deep); font-weight:700; }
+  .price-tag .amt{ font-family:'Fraunces', serif; font-size:1.5rem; color: var(--pink-deep); font-weight:700; }
+
+  /* ---------- CTA STRIP ---------- */
+  .cta-strip{ background: var(--ink); color:#fff; text-align:center; padding: 64px 28px; }
+  .cta-strip h2{ color:#fff; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+  .cta-strip p{ margin-top:12px; opacity:0.82; font-size:1rem; }
+  .cta-strip .btn-primary{ margin-top:24px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background: var(--ink); color:#f3e3ea; padding: 50px 28px 26px; border-top:1px solid rgba(255,255,255,0.08); }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap:40px; }
+  footer h4{ font-family:'Fraunces', serif; color: var(--pink); margin-bottom:14px; font-size:1.05rem; }
+  footer p, footer li{ color:#d9c2cd; font-size:0.9rem; line-height:1.8; }
+  footer ul{ list-style:none; padding:0; margin:0; }
+  .footer-bottom{
+    max-width:1180px; margin: 36px auto 0; padding-top:20px; border-top: 1px solid rgba(255,255,255,0.1);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.82rem; color:#a98a97;
+  }
+
+  @media (max-width: 900px){
+    .utility-bar{ display:none; }
+    nav ul{ display:none; }
+    .hero{ grid-template-columns: 1fr; padding-top:36px; }
+    .hero-stage{ height:320px; margin-top:16px; }
+    .cutout-wrap .speech-bubble, .cat-intro .speech-bubble{ display:none; }
+    .cat-intro img{ width:76px; }
+    .menu-top, .music-grid, .seminar-grid{ grid-template-columns: 1fr; }
+    .music-grid .music-copy, .seminar-grid .seminar-copy{ order:2; }
+    .mission-steps, .menu-grid{ grid-template-columns: 1fr; }
+    .mission-photos{ grid-template-columns: 1fr; }
+    .party-card{ grid-template-columns: 1fr; }
+    .party-card img{ max-height: 280px; }
+    .footer-inner{ grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .reveal{ opacity:1; transform:none; }
+    .cutout-wrap, .cat-intro{ opacity:1 !important; transform:none !important; }
+  }
+
+  :focus-visible{ outline: 3px solid var(--mint-deep); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="utility-inner">
+    <span>Open daily <strong>8am – 9pm</strong> · Unit 12, Riverside Walk</span>
+    <span>Reservations & seminar sign-ups: <strong>hello@meowcafe.ph</strong></span>
+  </div>
+</div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><span class="paw">🐾</span> Hello Meow Cafe</div>
+    <nav>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#music">Live Music</a></li>
+        <li><a href="#mission">Rescue Mission</a></li>
+        <li><a href="#seminars">Seminars</a></li>
+        <li><a href="#party">Party Booth</a></li>
+      </ul>
+    </nav>
+    <a href="#party" class="nav-cta">Book a Table</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">A cafe with a conscience</span>
+    <h1>Good food, live music, and cats with a real story to tell — <em>this is Hello Meow.</em></h1>
+    <p class="lead">A proper kitchen and coffee bar, weekend live sets, and a rescue mission running quietly behind it all. Every visit helps fund a rescue, a rehab, or a rehoming.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">View the Menu</a>
+      <a href="#mission" class="btn-ghost">Our Rescue Mission</a>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <img class="cat-photo band-shot" src="images/band.jpeg" alt="Acoustic trio performing live at Hello Meow Cafe">
+    <img class="cat-photo food-shot" src="images/cat-cafe-food.jpeg" alt="Loaded pancakes and lattes served next to a cafe cat">
+
+    <div class="cutout-wrap orange-wrap">
+      <img src="images/cat-orange-cutout.png" class="bob" alt="Butters the orange cafe cat">
+      <div class="speech-bubble"><strong>Hi, I'm Butters!</strong>I'm jolly and a bit lazy.</div>
+    </div>
+    <div class="cutout-wrap grey-wrap">
+      <img src="images/cat-grey-cutout.png" class="bob" alt="Baron the grey cafe cat">
+      <div class="speech-bubble"><strong>Hi, I'm Baron!</strong>Dignified. Slightly judgmental. Very soft.</div>
+    </div>
+  </div>
+</section>
+
+<div class="scallop"></div>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu" style="overflow:hidden;">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">From the kitchen</span>
+      <h2>Fully a cafe. Fully a kitchen.</h2>
+      <p>Between the music and the mission, we run a real menu — brewed coffee, loaded pancakes, and all-day plates, served with a cat probably supervising your table.</p>
+    </div>
+
+    <div class="menu-top reveal">
+      <img src="images/cat-cafe-food.jpeg" alt="Loaded pancakes and specialty drinks on the table at Hello Meow Cafe">
+      <div class="menu-top-copy">
+        <h3>Our most-ordered plate</h3>
+        <p>The Loaded Stack: warm pancakes finished with chocolate drizzle, toasted marshmallow, and a scoop of whatever's fresh that day — best split two ways, paired with our house latte.</p>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <span class="ic">☕</span>
+        <h4>Coffee & Lattes</h4>
+        <ul>
+          <li>House Latte <span class="price">₱150</span></li>
+          <li>Caramel Macchiato <span class="price">₱165</span></li>
+          <li>Cold Brew <span class="price">₱140</span></li>
+        </ul>
+      </div>
+      <div class="menu-card reveal">
+        <span class="ic">🥞</span>
+        <h4>Pancakes & Waffles</h4>
+        <ul>
+          <li>Loaded Stack <span class="price">₱285</span></li>
+          <li>Classic Buttermilk <span class="price">₱195</span></li>
+          <li>Belgian Waffle <span class="price">₱220</span></li>
+        </ul>
+      </div>
+      <div class="menu-card reveal">
+        <span class="ic">🍽️</span>
+        <h4>All-Day Plates</h4>
+        <ul>
+          <li>Garlic Butter Pasta <span class="price">₱235</span></li>
+          <li>Chicken Rice Bowl <span class="price">₱210</span></li>
+          <li>Grilled Cheese & Soup <span class="price">₱180</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MUSIC ================= -->
+<section class="music" id="music" style="overflow:hidden;">
+  <div class="section-inner">
+    <div class="music-grid">
+      <div class="music-photo reveal">
+        <img src="images/band.jpeg" alt="Guitarist and singer performing next to a keyboard on the Hello Meow stage">
+      </div>
+      <div class="music-copy reveal">
+        <span class="eyebrow">Live every weekend</span>
+        <h3>Grab a corner seat — a set usually starts by 7.</h3>
+        <p>Our brick-walled stage hosts acoustic sets, open mics, and guest bands most weekends — guitar, keys, cajon, and whoever wants to sing along. Unplugged, unpretentious, dinner included.</p>
+        <div class="tag-row">
+          <span class="tag">Acoustic sets</span>
+          <span class="tag">Open mic Fridays</span>
+          <span class="tag">Local artists welcome</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION ================= -->
+<section class="mission" id="mission" style="overflow:hidden;">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="background:var(--mint); color:#1d6e56;">More than a cafe</span>
+      <h2>The Rescue Mission</h2>
+      <p>Every order helps fund our real work off the menu: pulling cats out of bad situations, nursing them back to health, and finding them a real forever home.</p>
+    </div>
+
+    <div class="mission-steps">
+      <div class="step-card reveal">
+        <div class="num">1</div>
+        <h3>Rescue</h3>
+        <p>Our team responds to strays and surrendered cats in need, bringing them in safely for a first check-up.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="num">2</div>
+        <h3>Rehabilitation</h3>
+        <p>Vet care, vaccinations, and gentle socializing — every cat gets the time it needs to heal and trust people again.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="num">3</div>
+        <h3>Rehoming</h3>
+        <p>We match healthy, happy cats with vetted adopters looking for their new furever home.</p>
+      </div>
+    </div>
+
+    <div class="mission-photos">
+      <div class="reveal">
+        <img src="images/rescue-talk.jpeg" alt="Volunteer presenting a slide titled What We Do covering rescue, rehabilitation, and rehoming">
+        <div class="mission-photo-cap">Our partner rescuers walking guests through a real rescue case</div>
+      </div>
+      <div class="reveal">
+        <img src="images/paint-group.jpeg" alt="Guests holding cat-themed paint-by-numbers artworks after a cafe fundraiser event">
+        <div class="mission-photo-cap">Sip-and-paint fundraiser nights help cover vet bills</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEMINARS ================= -->
+<section class="seminar" id="seminars" style="overflow:hidden;">
+  <div class="section-inner">
+    <div class="seminar-grid">
+      <div class="seminar-photo reveal">
+        <img src="images/rabies-talk.jpeg" alt="Speaker presenting Responsible Pet Ownership and Rabies Prevention 101 at Hello Meow Cafe">
+      </div>
+      <div class="seminar-copy reveal">
+        <span class="eyebrow">Community seminars</span>
+        <h3>Responsible Pet Ownership & Rabies Prevention 101</h3>
+        <p>We regularly host free seminars with animal welfare partners, because a safer neighborhood for pets starts with informed owners.</p>
+        <ul class="seminar-list">
+          <li><span class="ic">✓</span> Rabies prevention & vaccination basics</li>
+          <li><span class="ic">✓</span> What to do if you find a stray</li>
+          <li><span class="ic">✓</span> Everyday responsible pet ownership</li>
+          <li><span class="ic">✓</span> Open Q&A with rescue foundation reps</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTY BOOTH ================= -->
+<section class="party" id="party" style="overflow:hidden;">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">Celebrate with cats</span>
+      <h2>Hello Meow Cafe's Party Booth</h2>
+      <p>Book our corner for a birthday, a reunion, or just an excuse to hang out with the cats longer.</p>
+    </div>
+    <div class="party-card reveal">
+      <img src="images/party-booth.jpeg" alt="Hello Meow Cafe Party Booth promotional flyer, starting at 3,500 pesos">
+      <div class="party-copy">
+        <h3>Party Booth</h3>
+        <p>Includes a reserved nook, decor, and dedicated cat time for your group — perfect for small celebrations.</p>
+        <div class="price-tag">
+          <span class="from">Starts at</span>
+          <span class="amt">₱3,500</span>
+        </div>
+        <a href="#" class="btn-primary" style="width:fit-content;">Inquire About a Date</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA STRIP ================= -->
+<section class="cta-strip">
+  <h2>Come say hi — to the food and the cats</h2>
+  <p>Open daily · Live music on weekends · Seminars announced on our page</p>
+  <a href="#party" class="btn-primary">Reserve Your Visit</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Hello Meow Cafe</h4>
+      <p>A working cafe and kitchen, a live music venue, and a rescue hub rolled into one space.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#music">Live Music</a></li>
+        <li><a href="#mission">Rescue Mission</a></li>
+        <li><a href="#party">Party Booth</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get Involved</h4>
+      <ul>
+        <li>Foster & adopt inquiries</li>
+        <li>Volunteer at seminars</li>
+        <li>Book a fundraiser night</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Hello Meow Cafe. Sample site — all cats are professionals.</span>
+    <span>Made with 🐾 and a lot of coffee</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // hero cat intros pop in once on load
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.cutout-wrap').forEach(el => el.classList.add('pop-in'));
+  });
+
+  // cats that pop out of nowhere with a name & personality, per section
+  const catData = [
+    { name: "Butters", desc: "I'm jolly and a bit lazy.", src: "images/cat-orange-cutout.png" },
+    { name: "Baron", desc: "Dignified. Slightly judgmental. Very soft.", src: "images/cat-grey-cutout.png" }
+  ];
+  const peekSections = document.querySelectorAll('section.music, section.mission, section.seminar, section.party');
+  const positions = [
+    { top: '5%', left: '2%', anchor: false },
+    { top: '8%', right: '3%', anchor: true },
+    { bottom: '5%', left: '3%', anchor: false },
+    { bottom: '7%', right: '2%', anchor: true }
+  ];
+
+  peekSections.forEach((sec, i) => {
+    const cat = catData[i % 2];
+    const pos = positions[i % positions.length];
+
+    const wrap = document.createElement('div');
+    wrap.className = 'cat-intro' + (pos.anchor ? ' anchor-right' : '');
+    Object.assign(wrap.style, pos);
+
+    const img = document.createElement('img');
+    img.src = cat.src;
+    img.alt = cat.name + ' the cafe cat';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'speech-bubble';
+    bubble.innerHTML = '<strong>Hi, I\'m ' + cat.name + '!</strong>' + cat.desc;
+
+    if(pos.anchor){ wrap.appendChild(bubble); wrap.appendChild(img); }
+    else { wrap.appendChild(img); wrap.appendChild(bubble); }
+
+    sec.appendChild(wrap);
+
+    const catObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          setTimeout(() => wrap.classList.add('show'), 250);
+          catObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    catObserver.observe(sec);
+  });
+</script>
+
+</body>
+</html>
